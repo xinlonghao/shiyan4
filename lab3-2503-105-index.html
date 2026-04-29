@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>图书商城</title>
+    <link rel="stylesheet" href="css/lab3-2503-105-index.css">
+</head>
+
+<body>
+    <!-- 头部区域：Logo + 导航菜单（固定+浮动布局） -->
+    <header class="top-header">
+        <nav class="top-nav">
+            <div class="logo">
+                <img src="img/logo.jpg" alt="网站Logo">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#">首页</a></li>
+                <li><a href="#">图书分类</a></li>
+                <li><a href="#">热门推荐</a></li>
+                <li><a href="#">新书上市</a></li>
+                <li><a href="#">关于我们</a></li>
+                <li><a href="#" class="icon-btn search-icon">🔍</a></li>
+                <li><a href="#" class="icon-btn cart-icon">🛒</a></li>
+                <!-- 给登录按钮加了id，方便JS操作 -->
+                <li><a href="javascript:;" id="loginBtn" class="login-btn">登录/注册</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 主体内容区：浮动三栏布局 -->
+    <main class="container">
+        <!-- 左侧栏：图书分类导航（相对定位） -->
+        <aside class="left-aside">
+            <h3>图书分类</h3>
+            <ul class="category-nav">
+                <li><a href="#">计算机图书</a></li>
+                <li><a href="#">文学小说</a></li>
+                <li><a href="#">历史传记</a></li>
+                <li><a href="#">少儿读物</a></li>
+                <li><a href="#">考试教材</a></li>
+            </ul>
+        </aside>
+
+        <!-- 中间栏：图书展示区 -->
+        <section class="middle-content">
+            <!-- 轮播图区域 -->
+            <div class="carousel">
+                <div class="carousel-container">
+                    <div class="carousel-slides">
+                        <div class="carousel-slide">
+                            <img src="img/book1.jpg" alt="轮播图1">
+                            <div class="carousel-text">C++程序设计从入门到精通</div>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="img/book2.jpg" alt="轮播图2">
+                            <div class="carousel-text">蓝桥杯算法入门</div>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="img/book3.jpg" alt="轮播图3">
+                            <div class="carousel-text">非线性控制原理</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-indicators">
+                    <span class="indicator active"></span>
+                    <span class="indicator"></span>
+                    <span class="indicator"></span>
+                </div>
+            </div>
+
+            <!-- 精选图书（父相子绝 + 鼠标悬停效果） -->
+            <div class="book-show">
+                <h3>精选图书</h3>
+                <div class="book-item">
+                    <div class="book-hover">限时折扣</div>
+                    <img src="img/book1.jpg" alt="图书封面">
+                    <p>c++程序设计从入门到精通</p>
+                </div>
+                <div class="book-item">
+                    <img src="img/book2.jpg" alt="图书封面">
+                    <p>蓝桥杯算法入门</p>
+                </div>
+                <div class="book-item">
+                    <img src="img/book3.jpg" alt="图书封面">
+                    <p>非线性控制原理</p>
+                </div>
+            </div>
+
+            <!-- 热门推荐（浮动排列） -->
+            <div class="hot-book">
+                <h3>热门推荐</h3>
+                <div class="hot-item"><img src="img/host1.jpg" alt="热门图书"></div>
+                <div class="hot-item"><img src="img/host2.jpg" alt="热门图书"></div>
+                <div class="hot-item"><img src="img/host3.jpg" alt="热门图书"></div>
+                <div class="hot-item"><img src="img/host4.jpg" alt="热门图书"></div>
+            </div>
+
+            <!-- 新书上市（Table布局） -->
+            <div class="new-book">
+                <h3>新书上市</h3>
+                <table>
+                    <tr>
+                        <th>书名</th>
+                        <th>作者</th>
+                        <th>价格</th>
+                        <th>出版日期</th>
+                    </tr>
+                    <tr>
+                        <td>CSS 设计模式进阶：现代 Web 布局与组件化开发</td>
+                        <td>王铁男</td>
+                        <td>69 元</td>
+                        <td>2025-01</td>
+                    </tr>
+                    <tr>
+                        <td>全栈开发实战指南：从前端到后端的完整技术栈</td>
+                        <td>李明杰</td>
+                        <td>89元</td>
+                        <td>2025-02</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- 右侧栏：促销信息（固定定位） -->
+        <aside class="right-aside">
+            <h3>促销广告</h3>
+            <img src="img/promotion.jpg" alt="促销活动">
+            <p>满100减30 | 限时特惠</p>
+        </aside>
+    </main>
+
+    <!-- 底部 -->
+    <footer>
+        <p>© 2026 图书商城版权所有</p>
+    </footer>
+
+    <!-- 登录注册弹窗（父相子绝布局） -->
+    <div class="modal-mask"></div>
+    <div class="login-modal">
+        <div class="modal-close">×</div>
+        <!-- 登录/注册切换标签 -->
+        <div class="modal-tabs">
+            <div class="tab-item active" data-tab="login">登录</div>
+            <div class="tab-item" data-tab="register">注册</div>
+        </div>
+        <!-- 登录面板 -->
+        <div class="modal-panel login-panel active">
+            <div class="form-item">
+                <label>用户名：</label>
+                <input type="text" id="login-username" placeholder="请输入用户名">
+            </div>
+            <div class="form-item">
+                <label>密码：</label>
+                <input type="password" id="login-password" placeholder="请输入密码">
+            </div>
+            <!-- 保留验证码区域（不实现验证） -->
+            <div class="form-item">
+                <label>验证码：</label>
+                <input type="text" id="login-code" placeholder="请输入验证码（无需验证）">
+            </div>
+            <button class="submit-btn login-btn-submit">登录</button>
+        </div>
+        <!-- 注册面板 -->
+        <div class="modal-panel register-panel">
+            <div class="form-item">
+                <label>用户名：</label>
+                <input type="text" id="reg-username" placeholder="请输入用户名">
+            </div>
+            <div class="form-item">
+                <label>密码：</label>
+                <input type="password" id="reg-password" placeholder="请输入密码">
+            </div>
+            <div class="form-item">
+                <label>确认密码：</label>
+                <input type="password" id="reg-repassword" placeholder="请确认密码">
+            </div>
+            <!-- 保留验证码区域（不实现验证） -->
+            <div class="form-item">
+                <label>验证码：</label>
+                <input type="text" id="reg-code" placeholder="请输入验证码（无需验证）">
+            </div>
+            <button class="submit-btn reg-btn-submit">注册</button>
+        </div>
+    </div>
+
+    <!-- 轮播图无缝切换JS -->
+    <script>
+        // 轮播图控制
+        const indicators = document.querySelectorAll('.indicator');
+        const carouselSlides = document.querySelector('.carousel-slides');
+        const carouselContainer = document.querySelector('.carousel-container');
+
+        let currentIndex = 0;
+        const slideCount = 3;
+        const slideHeight = carouselContainer.offsetHeight || 220;
+
+        // 设置容器宽度为3倍
+        carouselSlides.style.height = (slideCount * 100) + '%';
+
+        // 设置第一张指示点为激活状态
+        indicators[0].classList.add('active');
+
+        // 更新指示点状态
+        function updateIndicators(index) {
+            indicators.forEach((indicator, i) => {
+                indicator.classList.toggle('active', i === index);
+            });
+        }
+
+        // 切换到指定图片
+        function goToSlide(index) {
+            currentIndex = index;
+            carouselSlides.style.transform = `translateY(-${index * slideHeight}px)`;
+            updateIndicators(index);
+        }
+
+        // 切换到下一张
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % slideCount;
+            goToSlide(currentIndex);
+        }
+
+        // 自动轮播（每5秒切换一次）
+        setInterval(nextSlide, 5000);
+
+        // 点击指示点切换轮播
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                goToSlide(index);
+            });
+        });
+    </script>
+
+    <!-- 登录注册交互JS -->
+    <script>
+        // 1. 获取DOM元素
+        const loginBtn = document.getElementById('loginBtn'); // 导航栏登录按钮
+        const modalMask = document.querySelector('.modal-mask'); // 弹窗遮罩
+        const loginModal = document.querySelector('.login-modal'); // 弹窗容器
+        const modalClose = document.querySelector('.modal-close'); // 关闭按钮
+        const tabItems = document.querySelectorAll('.tab-item'); // 切换标签
+        const loginPanel = document.querySelector('.login-panel'); // 登录面板
+        const registerPanel = document.querySelector('.register-panel'); // 注册面板
+        const loginSubmit = document.querySelector('.login-btn-submit'); // 登录提交按钮
+        const regSubmit = document.querySelector('.reg-btn-submit'); // 注册提交按钮
+
+        // 2. 弹窗显示/隐藏方法
+        function showModal() {
+            modalMask.style.display = 'block';
+            loginModal.style.display = 'block';
+        }
+
+        function hideModal() {
+            modalMask.style.display = 'none';
+            loginModal.style.display = 'none';
+            // 清空面板状态和输入框
+            document.querySelectorAll('.form-item input').forEach(input => input.value = '');
+        }
+
+        // 3. 绑定事件：隐藏弹窗（关闭按钮/遮罩层）
+        modalClose.addEventListener('click', hideModal);
+        modalMask.addEventListener('click', hideModal);
+        // 阻止弹窗内部点击冒泡到遮罩层
+        loginModal.addEventListener('click', (e) => e.stopPropagation());
+
+        // 4. 绑定事件：切换登录/注册面板
+        tabItems.forEach(item => {
+            item.addEventListener('click', function () {
+                // 移除所有标签激活状态
+                tabItems.forEach(tab => tab.classList.remove('active'));
+                // 激活当前标签
+                this.classList.add('active');
+                // 切换对应面板
+                const tabType = this.dataset.tab;
+                if (tabType === 'login') {
+                    loginPanel.classList.add('active');
+                    registerPanel.classList.remove('active');
+                } else {
+                    registerPanel.classList.add('active');
+                    loginPanel.classList.remove('active');
+                }
+            });
+        });
+
+        // 5. 注册功能：存储用户信息到localStorage
+        regSubmit.addEventListener('click', function () {
+            // 获取表单值
+            const username = document.getElementById('reg-username').value.trim();
+            const password = document.getElementById('reg-password').value.trim();
+            const repassword = document.getElementById('reg-repassword').value.trim();
+
+            // 基础表单验证
+            if (!username) return alert('请输入用户名！');
+            if (!password) return alert('请输入密码！');
+            if (password !== repassword) return alert('两次密码输入不一致！');
+
+            // 读取本地存储的用户数据（无则初始化空数组）
+            let users = JSON.parse(localStorage.getItem('bookStoreUsers')) || [];
+
+            // 检查用户名是否已存在
+            const isExist = users.some(user => user.username === username);
+            if (isExist) return alert('用户名已存在，请更换！');
+
+            // 新增用户并保存到本地存储
+            users.push({ username, password });
+            localStorage.setItem('bookStoreUsers', JSON.stringify(users));
+
+            alert('注册成功！请登录');
+            // 自动切换到登录面板
+            tabItems[0].click();
+        });
+
+        // 6. 登录功能：比对localStorage验证
+        loginSubmit.addEventListener('click', function () {
+            // 获取表单值
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value.trim();
+
+            // 基础表单验证
+            if (!username) return alert('请输入用户名！');
+            if (!password) return alert('请输入密码！');
+
+            // 读取本地存储的用户数据
+            let users = JSON.parse(localStorage.getItem('bookStoreUsers')) || [];
+
+            // 比对用户名和密码
+            const validUser = users.find(user => user.username === username && user.password === password);
+            if (validUser) {
+                alert('登录成功！欢迎您，' + username);
+                hideModal(); // 关闭弹窗
+
+                // 保存登录状态，更新按钮文本为用户名
+                localStorage.setItem('currentUser', username);
+                loginBtn.textContent = username;
+
+                // 修改按钮点击事件为退出登录
+                loginBtn.onclick = function () {
+                    if (confirm('确定要退出登录吗？')) {
+                        localStorage.removeItem('currentUser');
+                        loginBtn.textContent = '登录/注册';
+                        loginBtn.onclick = showModal; // 退出后重新绑定打开弹窗事件
+                    }
+                };
+            } else {
+                alert('用户名或密码错误！');
+            }
+        });
+
+        // 页面加载时检查登录状态，刷新后也能显示用户名
+        window.onload = function () {
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                loginBtn.textContent = currentUser;
+                // 绑定退出事件
+                loginBtn.onclick = function () {
+                    if (confirm('确定要退出登录吗？')) {
+                        localStorage.removeItem('currentUser');
+                        loginBtn.textContent = '登录/注册';
+                        loginBtn.onclick = showModal;
+                    }
+                };
+            } else {
+                // 未登录时，绑定打开弹窗事件
+                loginBtn.onclick = showModal;
+            }
+        };
+    </script>
+</body>
+
+</html>
